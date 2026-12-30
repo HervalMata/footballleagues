@@ -59,6 +59,7 @@ public class LeagueQueryController {
     public List<StageStandingsResponse> getStandings(@PathVariable UUID seasonId) {
         List<Standing> rows = standingRepository.findAllBySeasonIdWithClub(seasonId);
 
+        // Agrupa por fase + Grupo (suporta tabela única ou múltiplos grupos da Série D)
         Map<String, List<Standing>> grouped = rows.stream().collect(Collectors.groupingBy(
                 s -> s.getStage().getId() + "::" + Objects.toString(s.getGroupName(), ""), LinkedHashMap::new, Collectors.toList()
         ));

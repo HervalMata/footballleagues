@@ -14,4 +14,8 @@ public interface MatchRepository extends JpaRepository<Match, UUID> {
     List<Match> findByStageAndStatus(UUID stageId, MatchStatus status);
 
     List<Match> findByStageIdAndGroupNameAndStatus(UUID stageId, String groupName, MatchStatus status);
+
+    List<Match> findByStageId(UUID stageId);
+
+    List<Match> findByStageIdAndGroupName(UUID stageId, String groupName);
 }
