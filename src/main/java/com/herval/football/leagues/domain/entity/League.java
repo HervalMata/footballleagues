@@ -3,12 +3,17 @@ package com.herval.football.leagues.domain.entity;
 import com.herval.football.leagues.domain.enums.TiebreakerRule;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
+import javax.net.ssl.SSLSession;
 import java.util.UUID;
 
 @Entity
 @Table(name = "leagues")
 @Data
+@Getter
+@Setter
 public class League {
 
     @Id
