@@ -11,8 +11,7 @@ INSERT INTO leagues (id, code, name, country, tiebreaker_rule) VALUES
     ('11111111-1111-1111-1111-111111111107', 'ITA_SA', 'Serie A',             'Itália',     'UEFA_HEAD_TO_HEAD'),
     ('11111111-1111-1111-1111-111111111108', 'GER_BL', 'Bundesliga',          'Alemanha',   'GOAL_DIFFERENCE_FIRST'),
     ('11111111-1111-1111-1111-111111111109', 'ESP_LL', 'LaLiga',              'Espanha',    'UEFA_HEAD_TO_HEAD'),
-    ('11111111-1111-1111-1111-111111111110', 'POR_LP', 'Liga Portugal',       'Portugal',   'GOAL_DIFFERENCE_FIRST')
-ON CONFLICT (code) DO NOTHING;
+    ('11111111-1111-1111-1111-111111111110', 'POR_LP', 'Liga Portugal',       'Portugal',   'GOAL_DIFFERENCE_FIRST');
 
 -- ============================================================================
 -- 2. TEMPORADAS ATIVAS (SEASONS)
@@ -27,8 +26,7 @@ INSERT INTO seasons (id, league_id, year_label, active) VALUES
     ('22222222-2222-2222-2222-222222222207', '11111111-1111-1111-1111-111111111107', '2026/2027', TRUE),
     ('22222222-2222-2222-2222-222222222208', '11111111-1111-1111-1111-111111111108', '2026/2027', TRUE),
     ('22222222-2222-2222-2222-222222222209', '11111111-1111-1111-1111-111111111109', '2026/2027', TRUE),
-    ('22222222-2222-2222-2222-222222222210', '11111111-1111-1111-1111-111111111110', '2026/2027', TRUE)
-ON CONFLICT (league_id, year_label) DO NOTHING;
+    ('22222222-2222-2222-2222-222222222210', '11111111-1111-1111-1111-111111111110', '2026/2027', TRUE);
 
 -- ============================================================================
 -- 3. FASES INICIAIS (STAGES)
@@ -43,8 +41,7 @@ INSERT INTO stages (id, season_id, name, stage_order, stage_type) VALUES
     ('33333333-3333-3333-3333-333333333307', '22222222-2222-2222-2222-222222222207', 'Pontos Corridos', 1, 'LEAGUE'),
     ('33333333-3333-3333-3333-333333333308', '22222222-2222-2222-2222-222222222208', 'Pontos Corridos', 1, 'LEAGUE'),
     ('33333333-3333-3333-3333-333333333309', '22222222-2222-2222-2222-222222222209', 'Pontos Corridos', 1, 'LEAGUE'),
-    ('33333333-3333-3333-3333-333333333310', '22222222-2222-2222-2222-222222222210', 'Pontos Corridos', 1, 'LEAGUE')
-ON CONFLICT (id) DO NOTHING;
+    ('33333333-3333-3333-3333-333333333310', '22222222-2222-2222-2222-222222222210', 'Pontos Corridos', 1, 'LEAGUE');
 
 -- ============================================================================
 -- 4. CLUBES INICIAIS POR PAÍS (PARA TESTES IMEDIATOS)
@@ -99,5 +96,5 @@ INSERT INTO clubs (id, name, short_name, country, badge_url) VALUES
     ('44444444-4444-4444-4444-444444441001', 'SL Benfica',           'SLB', 'Portugal',   NULL),
     ('44444444-4444-4444-4444-444444441002', 'FC Porto',             'FCP', 'Portugal',   NULL),
     ('44444444-4444-4444-4444-444444441003', 'Sporting CP',          'SCP', 'Portugal',   NULL),
-    ('44444444-4444-4444-4444-444444441004', 'SC Braga',             'SCB', 'Portugal',   NULL)
-ON CONFLICT (id) DO NOTHING;
+    ('44444444-4444-4444-4444-444444441004', 'SC Braga',             'SCB', 'Portugal',   NULL);
+

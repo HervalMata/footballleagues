@@ -38,8 +38,8 @@ CREATE TABLE matches (
     home_club_id UUID NOT NULL REFERENCES clubs(id),
     away_club_id UUID NOT NULL REFERENCES clubs(id),
     home_score INT,
-    awy_score INT,
-    status VARCHAR(20) NOT NULL DEFAULT 'SCHEDULED' -- SCHEDULED, FINISHED,
+    away_score INT,
+    status VARCHAR(20) NOT NULL DEFAULT 'SCHEDULED', -- SCHEDULED, FINISHED
     match_date TIMESTAMP WITH TIME ZONE,
     version BIGINT NOT NULL DEFAULT 0
 );

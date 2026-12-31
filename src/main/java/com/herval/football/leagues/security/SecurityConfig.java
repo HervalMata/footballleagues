@@ -30,7 +30,7 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Value("{security.cord.allowed-origins")
+    @Value("${security.cors.allowed-origins}")
     private List<String> allowedOrigins;
 
     @Bean
@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement((sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)))
                 .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/v1/auth/login").permitAll()
+                        .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/leagues/**", "/api/v1/seasons/**").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
@@ -81,8 +81,8 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(
-            @Value("${security:admin.username}") String adminUser,
-            @Value("${security:admin.password}") String adminPass,
+            @Value("${security.admin.username}") String adminUser,
+            @Value("${security.admin.password}") String adminPass,
             PasswordEncoder encoder
     ) {
         var admin = User.builder().username(adminUser).password(encoder.encode(adminPass)).roles("ADMIN").build();
